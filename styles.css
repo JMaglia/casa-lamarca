@@ -1949,3 +1949,33 @@ html{ scroll-behavior: smooth; }
 /* header flotante: el fondo ya es casi opaco, el desenfoque no se veía y
    costaba en cada scroll */
 header.site.nav-float .wrap.nav{ -webkit-backdrop-filter:none; backdrop-filter:none; }
+
+/* ============ PÁGINA DE UN TALLER (taller.html) ============
+   Arriba: la foto del taller como una polaroid apenas torcida.
+   Abajo: el formulario (evento privado o "Reservá tu lugar") en una zona
+   verde clara con onda arriba, que baja directo al footer, en una tarjeta
+   blanca. Sin la segunda foto al lado del formulario. */
+.taller-polaroid #tallerFotoWrap.ph--photo{
+  background:#fff; border:0; padding: 12px 12px 44px; border-radius: 6px; transform: rotate(2deg);
+  box-shadow: 0 26px 50px -28px rgba(35,38,31,.45); overflow:visible;
+}
+.taller-polaroid #tallerFotoWrap.ph--photo img{ border-radius: 3px; }
+.taller-polaroid #tallerComidaFoto{ display:none !important; }
+@media (max-width: 860px){ .taller-polaroid #tallerFotoWrap.ph--photo{ transform: rotate(1.2deg); } }
+
+.taller-form-sec{
+  position:relative; background: var(--surface-2); margin-top: clamp(24px, 4vw, 48px);
+  padding-block: clamp(96px, 10vw, 140px) clamp(64px, 7vw, 96px);
+}
+.taller-form-sec .form-split{ display:block; }
+.taller-form-sec .form-split-photo{ display:none; }
+.taller-form-sec .form-split-form,
+.taller-form-sec .reserva-wrap{ max-width: 640px; margin-inline:auto; }
+.taller-form-sec .form-head{ text-align:left; }
+.taller-form-sec .form-card{
+  background:#fff; border-radius: 22px; padding: clamp(20px, 3vw, 32px);
+  box-shadow: 0 24px 50px -32px rgba(35,38,31,.35);
+}
+.taller-form-sec .form-card .btn-primary{ width:100%; justify-content:center; }
+/* la onda del footer toma el verde claro de la zona del formulario */
+body:has(.taller-form-sec) footer.site .ola--footer path{ fill: var(--surface-2); }
