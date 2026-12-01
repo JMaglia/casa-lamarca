@@ -1993,7 +1993,7 @@ body:has(.taller-form-sec) footer.site .ola--footer path{ fill: var(--surface-2)
 .hero-wave-content .lede{ color: var(--ink-soft); }
 .hero-wave-content{ bottom:auto; top:50%; transform: translateY(-48%); }
 @media (max-width: 620px){
-  .hero-wave{ min-height:0; display:flex; flex-direction:column; }
+  .hero-wave{ min-height:0; display:flex; flex-direction:column; padding:0 0 clamp(56px, 14vw, 72px); } /* sin el padding general de las secciones: dejaba una franja arriba de la foto */
   .hero-wave-media{
     position:relative; inset:auto; width:100%; height:100vw;
     -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 24%); mask-image: linear-gradient(0deg, transparent 0, #000 24%);
