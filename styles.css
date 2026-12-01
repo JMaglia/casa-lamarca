@@ -1979,3 +1979,26 @@ header.site.nav-float .wrap.nav{ -webkit-backdrop-filter:none; backdrop-filter:n
 .taller-form-sec .form-card .btn-primary{ width:100%; justify-content:center; }
 /* la onda del footer toma el verde claro de la zona del formulario */
 body:has(.taller-form-sec) footer.site .ola--footer path{ fill: var(--surface-2); }
+
+/* ============ HERO DEL INICIO con la foto de cerámica (VERSIÓN 29) ============
+   La foto es clara y tiene el lado izquierdo despejado (mantel liso), así
+   que el texto va en oscuro directo encima, sin oscurecer la foto.
+   En el celu: la foto arriba, fundiéndose hacia abajo, y el texto debajo. */
+.hero-wave{ background:#F3EEE6; }
+.hero-wave-media img{ object-position: 50% 42%; }
+.hero-wave-overlay{ background: linear-gradient(100deg, rgba(246,241,233,.55) 0%, rgba(246,241,233,.2) 38%, transparent 55%); }
+.hero-wave .eyebrow{ color:#8F6512; opacity:1; }
+.hero-wave-content h1, .hero-wave-content h1 span{ color: var(--ink); }
+.hero-wave-content .rotate-line, .hero-wave-content .rotate-word{ color: var(--coral); }
+.hero-wave-content .lede{ color: var(--ink-soft); }
+.hero-wave-content{ bottom:auto; top:50%; transform: translateY(-60%); }
+@media (max-width: 620px){
+  .hero-wave{ min-height:0; display:flex; flex-direction:column; }
+  .hero-wave-media{
+    position:relative; inset:auto; width:100%; height:100vw;
+    -webkit-mask-image: linear-gradient(0deg, transparent 0, #000 24%); mask-image: linear-gradient(0deg, transparent 0, #000 24%);
+  }
+  .hero-wave-media img{ object-position: 62% 70%; }
+  .hero-wave-overlay{ display:none; }
+  .hero-wave-content{ position:relative; top:auto; transform:none; margin-top:-48px; }
+}
