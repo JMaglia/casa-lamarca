@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://casalamarca.com.ar/sitemap.xml

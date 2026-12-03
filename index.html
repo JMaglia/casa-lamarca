@@ -5,23 +5,34 @@
 <title>Casa Lamarca</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Casa Lamarca, multiespacio y atelier familiar en Villa Devoto: talleres, cumpleaños, alquiler de espacio y objetos hechos a mano.">
+<link rel="canonical" href="https://casalamarca.com.ar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Casa Lamarca">
+<meta property="og:title" content="Casa Lamarca">
+<meta property="og:description" content="Casa Lamarca, multiespacio y atelier familiar en Villa Devoto: talleres, cumpleaños, alquiler de espacio y objetos hechos a mano.">
+<meta property="og:image" content="https://casalamarca.com.ar/img/og/index.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://casalamarca.com.ar/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Karla:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261201c">
+<link rel="preload" as="image" href="img/hero-ceramica.webp" imagesrcset="img/hero-ceramica-800.webp 800w, img/hero-ceramica-1200.webp 1200w, img/hero-ceramica.webp 1536w" imagesizes="(max-width: 620px) 150vw, 100vw" fetchpriority="high">
+<link rel="stylesheet" href="styles.css?v=20261203a">
 </head>
 <body>
 
 <header class="site nav-float">
   <div class="wrap nav">
-    <a href="index.html" class="wordmark"><img src="assets/logo.png" alt="Casa Lamarca" width="230" height="89"></a><span id="versionPrueba" style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-size:.72rem; font-weight:700; color:#C0392B; pointer-events:none;">31</span>
+    <a href="/" class="wordmark"><img src="assets/logo.webp" alt="Casa Lamarca" width="230" height="89"></a>
     <nav class="nav-links" id="navLinks">
-      <a href="index.html" class="active">Inicio</a>
-      <a href="talleres.html">Talleres</a>
-      <a href="cumpleanos.html">Cumpleaños</a>
-      <a href="espacio.html">Alquilá el espacio</a>
-      <a href="tienda.html">Tienda</a>
-      <a href="lamarca.html">Lamarca</a>
+      <a href="/" class="active">Inicio</a>
+      <a href="/talleres">Talleres</a>
+      <a href="/cumpleanos">Cumpleaños</a>
+      <a href="/espacio">Alquilá el espacio</a>
+      <a href="/tienda">Tienda</a>
+      <a href="/lamarca">Lamarca</a>
     </nav>
     <div class="nav-right">
       <a class="nav-ig" href="https://instagram.com/casalamarca_" target="_blank" rel="noopener" aria-label="Instagram de Casa Lamarca">
@@ -36,7 +47,7 @@
 
   <section class="hero-wave">
     <div class="hero-wave-media">
-      <img src="img/hero-ceramica.webp" alt="Manos modelando un plato de cerámica en un taller de Casa Lamarca" width="1536" height="1024" fetchpriority="high">
+      <img src="img/hero-ceramica.webp" srcset="img/hero-ceramica-800.webp 800w, img/hero-ceramica-1200.webp 1200w, img/hero-ceramica.webp 1536w" sizes="(max-width: 620px) 150vw, 100vw" alt="Manos modelando un plato de cerámica en un taller de Casa Lamarca" width="1536" height="1024" fetchpriority="high">
     </div>
     <div class="hero-wave-overlay"></div>
 
@@ -49,7 +60,7 @@
       </h1>
       <p class="lede">Talleres, cumpleaños, encuentros y objetos hechos a mano<span class="m-ocultar">, en un espacio pensado para que te sientas como en tu casa</span>.</p>
       <div class="btns">
-        <a class="btn btn-primary" href="talleres.html">Conocé los talleres</a>
+        <a class="btn btn-primary" href="/talleres">Conocé los talleres</a>
       </div>
     </div>
 
@@ -64,9 +75,9 @@
         <h2>Tres planes distintos, la misma casa.</h2>
       </div>
       <div class="grid grid-3 tres-planes">
-        <a class="product reveal" style="--i:0; text-decoration:none; color:inherit;" href="talleres.html">
+        <a class="product reveal" style="--i:0; text-decoration:none; color:inherit;" href="/talleres">
           <figure class="ph ph--16-9 ph--photo">
-            <img src="img/tres-experiencia.webp" alt="Taller en marcha en Casa Lamarca" width="1400" height="1050">
+            <img src="img/tres-experiencia.webp" srcset="img/tres-experiencia-800.webp 800w, img/tres-experiencia.webp 1400w" sizes="(max-width: 620px) 100vw, 400px" alt="Taller en marcha en Casa Lamarca" loading="lazy" decoding="async" width="1400" height="1050">
           </figure>
           <div class="product-body">
             <h3>Experiencias</h3>
@@ -75,9 +86,9 @@
           </div>
           <span class="plan-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="product reveal" style="--i:1; text-decoration:none; color:inherit;" href="cumpleanos.html">
+        <a class="product reveal" style="--i:1; text-decoration:none; color:inherit;" href="/cumpleanos">
           <figure class="ph ph--16-9 ph--photo">
-            <img src="img/tres-festejos.webp" alt="Mesa de cumpleaños temático en Casa Lamarca" width="1400" height="933" loading="lazy" decoding="async">
+            <img src="img/tres-festejos.webp" srcset="img/tres-festejos-800.webp 800w, img/tres-festejos.webp 1400w" sizes="(max-width: 620px) 100vw, 400px" alt="Mesa de cumpleaños temático en Casa Lamarca" width="1400" height="933" loading="lazy" decoding="async">
           </figure>
           <div class="product-body">
             <h3>Festejos originales</h3>
@@ -86,9 +97,9 @@
           </div>
           <span class="plan-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="product reveal" style="--i:2; text-decoration:none; color:inherit;" href="espacio.html">
+        <a class="product reveal" style="--i:2; text-decoration:none; color:inherit;" href="/espacio">
           <figure class="ph ph--16-9 ph--photo">
-            <img src="img/primer-espacio.webp" alt="El espacio de Casa Lamarca listo para alquilar" width="1050" height="1400" loading="lazy" decoding="async">
+            <img src="img/primer-espacio.webp" srcset="img/primer-espacio-700.webp 700w, img/primer-espacio.webp 1050w" sizes="(max-width: 620px) 100vw, 400px" alt="El espacio de Casa Lamarca listo para alquilar" width="1050" height="1400" loading="lazy" decoding="async">
           </figure>
           <div class="product-body">
             <h3>Alquilá el espacio</h3>
@@ -146,7 +157,7 @@
           <span class="pin" aria-hidden="true"></span>
           <p class="evento-fotos-title">¿Sabías que podés armar tu <em>evento privado</em>?</p>
           <p class="evento-fotos-desc">No hace falta que sea tu cumpleaños: alcanza con ganas de compartir<span class="m-ocultar">, ya sea con amigos, en familia, o para un plan distinto</span>.</p>
-          <a class="btn btn-primary" href="talleres.html#losTalleresQueHacemos">Ver propuestas</a>
+          <a class="btn btn-primary" href="/talleres#losTalleresQueHacemos">Ver propuestas</a>
         </div>
       </div>
     </div>
@@ -176,7 +187,7 @@
         <h2 style="font-size:clamp(1.5rem, 1.2rem + 1vw, 2.1rem); margin-top:6px;">La familia de Casa Lamarca</h2>
         <p class="measure" style="margin-top:12px; color:var(--ink-soft);">Mamá e hija abrieron las puertas de este espacio para compartir lo que más les gusta hacer: crear con las manos y recibir gente.<span class="m-ocultar"> Cada taller, cada festejo, es una excusa más para encontrarse.</span></p>
         <blockquote class="pull">Un ratito para crear, desconectar y regalarte tiempo para vos.</blockquote>
-        <div class="btns"><a class="btn btn-ghost" href="lamarca.html">Conocé nuestra historia</a></div>
+        <div class="btns"><a class="btn btn-ghost" href="/lamarca">Conocé nuestra historia</a></div>
       </div>
     </div>
   </section>
@@ -347,7 +358,7 @@
         <h2 style="font-size:clamp(1.4rem,1.1rem+1vw,1.9rem);">¿Charlamos por WhatsApp?</h2>
         <p style="margin-top:8px; color:var(--ink-soft);">Lun a vie de 10 a 19 hs · Sáb de 10 a 14 hs</p>
       </div>
-      <a class="btn btn-primary" href="lamarca.html#consulta">Escribinos</a>
+      <a class="btn btn-primary" href="/lamarca#consulta">Escribinos</a>
     </div>
   </section>
 
@@ -358,7 +369,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-marca">
-        <a href="index.html" class="footer-logo"><img src="assets/logo.png" alt="Casa Lamarca" width="230" height="89" loading="lazy"></a>
+        <a href="/" class="footer-logo"><img src="assets/logo.webp" alt="Casa Lamarca" width="230" height="89" loading="lazy"></a>
         <p>Multiespacio y atelier familiar en Villa Devoto. Talleres, celebraciones, alquiler de espacio y objetos hechos a mano.</p>
         <div class="footer-redes">
           <a class="footer-red" href="https://wa.me/5491123788557" target="_blank" rel="noopener" aria-label="WhatsApp de Casa Lamarca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.1L2 22l5-1.3a11 11 0 0 0 13.5-17.2Zm-8.5 17a9 9 0 0 1-4.6-1.3l-.3-.2-3 .8.8-2.9-.2-.3a9 9 0 1 1 7.3 3.9Zm5-6.7c-.3-.1-1.6-.8-1.9-.9s-.4-.1-.6.1-.7.9-.9 1.1-.3.2-.6.1a7.4 7.4 0 0 1-3.7-3.2c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.6-.5h-.6a1 1 0 0 0-.8.4 3.2 3.2 0 0 0-1 2.4 5.6 5.6 0 0 0 1.2 3 12.7 12.7 0 0 0 4.9 4.3c1.8.8 2.5.8 3.4.7a2.9 2.9 0 0 0 1.9-1.3 2.4 2.4 0 0 0 .2-1.3c-.1-.2-.3-.3-.6-.4Z" fill="currentColor"/></svg></a>
@@ -368,11 +379,11 @@
       <div>
         <h5>Explorá</h5>
         <div class="footer-links">
-          <a href="talleres.html">Talleres</a>
-          <a href="cumpleanos.html">Cumpleaños</a>
-          <a href="espacio.html">Alquilá el espacio</a>
-          <a href="tienda.html">Tienda</a>
-          <a href="lamarca.html">Lamarca</a>
+          <a href="/talleres">Talleres</a>
+          <a href="/cumpleanos">Cumpleaños</a>
+          <a href="/espacio">Alquilá el espacio</a>
+          <a href="/tienda">Tienda</a>
+          <a href="/lamarca">Lamarca</a>
         </div>
       </div>
       <div>
@@ -389,6 +400,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=20261126c"></script>
+<script src="script.js?v=20261203a"></script>
 </body>
 </html>

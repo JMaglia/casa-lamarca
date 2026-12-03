@@ -2002,3 +2002,12 @@ body:has(.taller-form-sec) footer.site .ola--footer path{ fill: var(--surface-2)
   .hero-wave-overlay{ display:none; }
   .hero-wave-content{ position:relative; top:auto; transform:none; margin-top:-48px; }
 }
+
+/* Agenda de talleres: mientras carga, reservar el alto de una fila de cards
+   (4:3) para que lo de abajo no salte cuando llegan los datos del Sheet. */
+@media (min-width: 621px){
+  #proximosTalleresEstado.is-cargando{ aspect-ratio: 8 / 3; }
+}
+@media (min-width: 981px){
+  #proximosTalleresEstado.is-cargando{ aspect-ratio: 4 / 1; }
+}

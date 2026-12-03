@@ -5,30 +5,37 @@
 <title>Talleres | Casa Lamarca</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Talleres de cerámica, velas, terrarios y arte en Casa Lamarca, Villa Devoto.">
-<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMzRjRBMkYiLz48dGV4dCB4PSIzMiIgeT0iNDUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIzNCIgZmlsbD0iI0VFRjJFNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TDwvdGV4dD48L3N2Zz4=">
+<link rel="canonical" href="https://casalamarca.com.ar/talleres">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Casa Lamarca">
 <meta property="og:title" content="Talleres | Casa Lamarca">
 <meta property="og:description" content="Talleres de cerámica, velas, terrarios y arte en Casa Lamarca, Villa Devoto.">
-<meta property="og:image" content="assets/logo.png">
+<meta property="og:image" content="https://casalamarca.com.ar/img/og/talleres.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://casalamarca.com.ar/talleres">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiMzRjRBMkYiLz48dGV4dCB4PSIzMiIgeT0iNDUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIzNCIgZmlsbD0iI0VFRjJFNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TDwvdGV4dD48L3N2Zz4=">
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://sheets.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://sheets.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,500&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261126c">
+<link rel="stylesheet" href="styles.css?v=20261203a">
 </head>
 <body>
 
 <header class="site nav-float">
   <div class="wrap nav">
-    <a href="index.html" class="wordmark"><img src="assets/logo.png" alt="Casa Lamarca" width="230" height="89"></a>
+    <a href="/" class="wordmark"><img src="assets/logo.webp" alt="Casa Lamarca" width="230" height="89"></a>
     <nav class="nav-links" id="navLinks">
-      <a href="index.html">Inicio</a>
-      <a href="talleres.html" class="active">Talleres</a>
-      <a href="cumpleanos.html">Cumpleaños</a>
-      <a href="espacio.html">Alquilá el espacio</a>
-      <a href="tienda.html">Tienda</a>
-      <a href="lamarca.html">Lamarca</a>
+      <a href="/">Inicio</a>
+      <a href="/talleres" class="active">Talleres</a>
+      <a href="/cumpleanos">Cumpleaños</a>
+      <a href="/espacio">Alquilá el espacio</a>
+      <a href="/tienda">Tienda</a>
+      <a href="/lamarca">Lamarca</a>
     </nav>
     <div class="nav-right">
       <a class="nav-ig" href="https://instagram.com/casalamarca_" target="_blank" rel="noopener" aria-label="Instagram de Casa Lamarca">
@@ -60,7 +67,7 @@
           <button type="button" class="chip" data-publico="familias" aria-pressed="false">Familias</button>
         </div>
       </div>
-      <div id="proximosTalleresEstado"><p class="notice">Cargando agenda…</p></div>
+      <div id="proximosTalleresEstado" class="is-cargando"><p class="notice">Cargando agenda…</p></div>
       <div class="grid grid-3" id="proximosTalleres"></div>
     </div>
     <svg class="ola ola--bottom ola--oscura" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,80 L0,44 C300,14 560,70 860,40 C1110,16 1290,54 1440,30 L1440,80 Z"/></svg>
@@ -91,7 +98,7 @@
             <!-- Pétalos prensados de fondo: ilustración (img/petalos-fondo.webp,
                  inspirada en la mesa del taller de flores prensadas). Decorativo:
                  queda atrás de las cards. -->
-            <picture><source media="(max-width: 620px)" srcset="img/petalos-fondo-mobile.webp" width="720" height="1440"><img class="mazo-petalos" src="img/petalos-fondo.webp" alt="" aria-hidden="true" width="2400" height="1120" decoding="async"></picture>
+            <picture><source media="(max-width: 620px)" srcset="img/petalos-fondo-mobile.webp" width="720" height="1440"><img class="mazo-petalos" src="img/petalos-fondo.webp" srcset="img/petalos-fondo-1600.webp 1600w, img/petalos-fondo.webp 2400w" sizes="100vw" alt="" aria-hidden="true" width="2400" height="1120" decoding="async"></picture>
             <div class="section-head mazo-head">
               <h2>Los talleres que hacemos</h2>
             </div>
@@ -99,7 +106,7 @@
             <div class="mazo-viewport" id="mazoViewport">
               <ol class="mazo-list" id="mazoList">
                 <li class="mazo-card">
-                  <a class="mazo-card-link" href="taller.html?tipo=Cer%C3%A1mica">
+                  <a class="mazo-card-link" href="/taller?tipo=Cer%C3%A1mica">
                     <div class="mazo-media">
                       <img src="img/mazo-ceramica.webp" alt="Taller de cerámica en Casa Lamarca" width="720" height="900" loading="lazy" decoding="async">
                       <span class="mazo-ghost-num">01</span>
@@ -112,7 +119,7 @@
                   </a>
                 </li>
                 <li class="mazo-card">
-                  <a class="mazo-card-link" href="taller.html?tipo=Terrarios">
+                  <a class="mazo-card-link" href="/taller?tipo=Terrarios">
                     <div class="mazo-media">
                       <img src="img/mazo-terrarios.webp" alt="Taller de terrarios en Casa Lamarca" width="720" height="900" loading="lazy" decoding="async">
                       <span class="mazo-ghost-num">02</span>
@@ -125,7 +132,7 @@
                   </a>
                 </li>
                 <li class="mazo-card">
-                  <a class="mazo-card-link" href="taller.html?tipo=Velas">
+                  <a class="mazo-card-link" href="/taller?tipo=Velas">
                     <div class="mazo-media">
                       <img src="img/mazo-velas.webp" alt="Taller de velas rústicas en Casa Lamarca" width="720" height="900" loading="lazy" decoding="async">
                       <span class="mazo-ghost-num">03</span>
@@ -138,7 +145,7 @@
                   </a>
                 </li>
                 <li class="mazo-card">
-                  <a class="mazo-card-link" href="taller.html?tipo=Arte%20y%20vino">
+                  <a class="mazo-card-link" href="/taller?tipo=Arte%20y%20vino">
                     <div class="mazo-media">
                       <img src="img/mazo-arte.webp" alt="Taller de arte y vino en Casa Lamarca" width="900" height="675" loading="lazy" decoding="async">
                       <span class="mazo-ghost-num">04</span>
@@ -151,7 +158,7 @@
                   </a>
                 </li>
                 <li class="mazo-card">
-                  <a class="mazo-card-link" href="taller.html?tipo=Estampado%203D">
+                  <a class="mazo-card-link" href="/taller?tipo=Estampado%203D">
                     <div class="mazo-media">
                       <img src="img/mazo-estampado3d.webp" alt="Taller de estampado 3D en Casa Lamarca" width="675" height="900" loading="lazy" decoding="async">
                       <span class="mazo-ghost-num">05</span>
@@ -164,7 +171,7 @@
                   </a>
                 </li>
                 <li class="mazo-card">
-                  <a class="mazo-card-link" href="taller.html?tipo=Tote%20bags%20Painting">
+                  <a class="mazo-card-link" href="/taller?tipo=Tote%20bags%20Painting">
                     <div class="mazo-media">
                       <img src="img/mazo-totebags.webp" alt="Taller de tote bags painting en Casa Lamarca" width="720" height="900" loading="lazy" decoding="async">
                       <span class="mazo-ghost-num">06</span>
@@ -177,7 +184,7 @@
                   </a>
                 </li>
                 <li class="mazo-card">
-                  <a class="mazo-card-link" href="taller.html?tipo=Cuadros%20con%20Flores%20Prensadas">
+                  <a class="mazo-card-link" href="/taller?tipo=Cuadros%20con%20Flores%20Prensadas">
                     <div class="mazo-media">
                       <img src="img/mazo-cuadrosflores.webp" alt="Taller de cuadros con flores prensadas en Casa Lamarca" width="675" height="900" loading="lazy" decoding="async">
                       <span class="mazo-ghost-num">07</span>
@@ -190,7 +197,7 @@
                   </a>
                 </li>
                 <li class="mazo-card">
-                  <a class="mazo-card-link" href="taller.html?tipo=Carteras%20Sin%20Costura">
+                  <a class="mazo-card-link" href="/taller?tipo=Carteras%20Sin%20Costura">
                     <div class="mazo-media">
                       <img src="img/mazo-carteras.webp" alt="Taller de carteras sin costura en Casa Lamarca" width="720" height="900" loading="lazy" decoding="async">
                       <span class="mazo-ghost-num">08</span>
@@ -203,7 +210,7 @@
                   </a>
                 </li>
                 <li class="mazo-card">
-                  <a class="mazo-card-link" href="taller.html?tipo=Arte%20en%20Piezas%20de%20Cer%C3%A1mica">
+                  <a class="mazo-card-link" href="/taller?tipo=Arte%20en%20Piezas%20de%20Cer%C3%A1mica">
                     <div class="mazo-media">
                       <img src="img/mazo-arteceramica.webp" alt="Taller de arte en piezas de cerámica en Casa Lamarca" width="900" height="600" loading="lazy" decoding="async">
                       <span class="mazo-ghost-num">09</span>
@@ -216,7 +223,7 @@
                   </a>
                 </li>
                 <li class="mazo-card">
-                  <a class="mazo-card-link" href="taller.html?tipo=Charms%20Party">
+                  <a class="mazo-card-link" href="/taller?tipo=Charms%20Party">
                     <div class="mazo-media">
                       <img src="img/mazo-charms.webp" alt="Taller de charms party en Casa Lamarca" width="720" height="900" loading="lazy" decoding="async">
                       <span class="mazo-ghost-num">10</span>
@@ -229,7 +236,7 @@
                   </a>
                 </li>
                 <li class="mazo-card">
-                  <a class="mazo-card-link" href="taller.html?tipo=Arte%20y%20Jardiner%C3%ADa">
+                  <a class="mazo-card-link" href="/taller?tipo=Arte%20y%20Jardiner%C3%ADa">
                     <div class="mazo-media">
                       <img src="img/mazo-jardineria.webp" alt="Taller de arte y jardinería en Casa Lamarca" style="object-position: center 70%;" width="675" height="900" loading="lazy" decoding="async">
                       <span class="mazo-ghost-num">11</span>
@@ -263,7 +270,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-marca">
-        <a href="index.html" class="footer-logo"><img src="assets/logo.png" alt="Casa Lamarca" width="230" height="89" loading="lazy"></a>
+        <a href="/" class="footer-logo"><img src="assets/logo.webp" alt="Casa Lamarca" width="230" height="89" loading="lazy"></a>
         <p>Multiespacio y atelier familiar en Villa Devoto. Talleres, celebraciones, alquiler de espacio y objetos hechos a mano.</p>
         <div class="footer-redes">
           <a class="footer-red" href="https://wa.me/5491123788557" target="_blank" rel="noopener" aria-label="WhatsApp de Casa Lamarca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.1L2 22l5-1.3a11 11 0 0 0 13.5-17.2Zm-8.5 17a9 9 0 0 1-4.6-1.3l-.3-.2-3 .8.8-2.9-.2-.3a9 9 0 1 1 7.3 3.9Zm5-6.7c-.3-.1-1.6-.8-1.9-.9s-.4-.1-.6.1-.7.9-.9 1.1-.3.2-.6.1a7.4 7.4 0 0 1-3.7-3.2c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.6-.5h-.6a1 1 0 0 0-.8.4 3.2 3.2 0 0 0-1 2.4 5.6 5.6 0 0 0 1.2 3 12.7 12.7 0 0 0 4.9 4.3c1.8.8 2.5.8 3.4.7a2.9 2.9 0 0 0 1.9-1.3 2.4 2.4 0 0 0 .2-1.3c-.1-.2-.3-.3-.6-.4Z" fill="currentColor"/></svg></a>
@@ -273,11 +280,11 @@
       <div>
         <h5>Explorá</h5>
         <div class="footer-links">
-          <a href="talleres.html">Talleres</a>
-          <a href="cumpleanos.html">Cumpleaños</a>
-          <a href="espacio.html">Alquilá el espacio</a>
-          <a href="tienda.html">Tienda</a>
-          <a href="lamarca.html">Lamarca</a>
+          <a href="/talleres">Talleres</a>
+          <a href="/cumpleanos">Cumpleaños</a>
+          <a href="/espacio">Alquilá el espacio</a>
+          <a href="/tienda">Tienda</a>
+          <a href="/lamarca">Lamarca</a>
         </div>
       </div>
       <div>
@@ -294,8 +301,8 @@
   </div>
 </footer>
 
-<script src="talleres-data.js?v=20261126c"></script>
-<script src="script.js?v=20261126c"></script>
+<script src="talleres-data.js?v=20261203a"></script>
+<script src="script.js?v=20261203a"></script>
 <script>
 (function(){
   var cont = document.getElementById('proximosTalleres');
@@ -303,7 +310,8 @@
   if(!cont || !estado) return;
 
   function mensajeVacio(texto){
-    estado.innerHTML = '<p class="notice">' + texto + '</p><div class="btns" style="margin-top:14px;"><a class="btn btn-primary" href="lamarca.html#consulta">Escribinos</a></div>';
+    estado.classList.remove('is-cargando');
+    estado.innerHTML = '<p class="notice">' + texto + '</p><div class="btns" style="margin-top:14px;"><a class="btn btn-primary" href="/lamarca#consulta">Escribinos</a></div>';
   }
 
   var todos = [];
@@ -339,16 +347,17 @@
       return;
     }
     estado.style.display = 'none';
-    cont.innerHTML = lista.map(function(t){
+    estado.classList.remove('is-cargando');
+    cont.innerHTML = lista.map(function(t, i){
       var agotado = talleresEstaAgotado(t);
       var fechaHora = [talleresFechaLinda(t.fecha), t.hora].filter(Boolean).join(' · ');
       var promoHtml = t.promo ? '<span class="card-taller-promo">' + talleresEsc(t.promo) + '</span>' : '';
       var badgeHtml = agotado ? '<div class="card-taller-badge">Sin cupo</div>' : '';
       var fotoTaller = talleresFoto(t.categoria);
       var phHtml = fotoTaller
-        ? '<div class="card-taller-ph"><img src="' + fotoTaller + '" alt="' + talleresEsc(t.categoria) + ' en Casa Lamarca"></div>'
+        ? '<div class="card-taller-ph"><img src="' + fotoTaller + '"' + (i < 3 ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async" alt="' + talleresEsc(t.categoria) + ' en Casa Lamarca"></div>'
         : '<div class="card-taller-ph"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg></div>';
-      return '<a class="card-taller' + (agotado ? ' card-taller--agotado' : '') + '" href="taller.html?id=' + encodeURIComponent(t.id) + '">' +
+      return '<a class="card-taller' + (agotado ? ' card-taller--agotado' : '') + '" href="/taller?id=' + encodeURIComponent(t.id) + '">' +
         phHtml +
         '<div class="card-taller-scrim"></div>' +
         badgeHtml +
@@ -384,6 +393,6 @@
   });
 })();
 </script>
-<script src="mazo.js?v=20261126c"></script>
+<script src="mazo.js?v=20261203a"></script>
 </body>
 </html>

@@ -12,6 +12,10 @@ cumpleanos.html         Cumpleaños
 espacio.html            Alquilá el espacio
 tienda.html              Tienda
 lamarca.html             Lamarca (incluye lo que antes era Contacto)
+404.html                Página de error para URLs que no existen
+robots.txt / sitemap.xml  Para Google
+_headers                Reglas de caché de Cloudflare Pages
+img/og/                 Fotos de vista previa al compartir links (1200×630)
 contacto.html            OBSOLETA — quedó de antes de unificarla con lamarca.html.
                          Nada del sitio la enlaza. Se puede borrar cuando confirmen
                          que no la necesitan, o dejarla como referencia por ahora.
@@ -27,12 +31,10 @@ assets/logo.png         Logo
 No hace falta build ni instalar nada. Cualquier servidor estático alcanza, por ejemplo:
 
 ```bash
-python3 -m http.server 8000
-# o
 npx serve .
 ```
 
-Y abrís `http://localhost:8000`.
+Y abrís la URL que muestra (normalmente `http://localhost:3000`). Usá `serve` y no `python3 -m http.server`: los links internos usan URLs limpias (`/talleres`, sin `.html`), igual que en producción, y el server de Python no las resuelve.
 
 ## La agenda de "Próximos talleres"
 
@@ -57,3 +59,10 @@ Es un sitio 100% estático, así que Vercel o Netlify (plan gratis) alcanzan de 
 4. Listo — deploy automático en cada push.
 
 Cuando tengan dominio propio, se apunta desde ahí.
+
+## Rendimiento: reglas para no romperlo
+
+- **CSS y JS:** cada vez que cambies `styles.css` o un `.js`, subí el `?v=` en todos los HTML que lo usan. `_headers` les da caché de 1 año, así que sin cambiar el `?v=` la gente sigue viendo la versión vieja.
+- **Fotos:** tienen caché de 30 días. Si reemplazás una foto, usá un nombre nuevo.
+- **Fotos grandes:** algunas tienen versiones chicas para celu (`-800`, `-1200`, `-700`, `-1600`) y se eligen con `srcset`. Si cambiás una de esas fotos, regenerá también sus versiones chicas.
+- **Foto principal de cada página:** sin `loading="lazy"`. Todas las demás, con lazy.
