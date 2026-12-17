@@ -227,31 +227,6 @@ header.site.nav-float + main .agenda{ padding-top: clamp(118px, 15vw, 140px); }
   header.site.nav-float + main .agenda{ padding-top: clamp(104px, 24vw, 120px); }
 }
 
-/* Filtros por público (chips), a la derecha del título en desktop.
-   En mobile bajan abajo del título y scrollean de costado en una sola
-   fila en vez de partirse en dos. */
-.agenda-filtros{
-  display:flex; gap:8px; flex-wrap: wrap;
-}
-.chip{
-  min-height: 44px; padding: 0 18px;
-  border-radius: 999px; border: 1px solid var(--line);
-  background: var(--surface); color: var(--ink);
-  font-size: .92rem; font-weight: 600; cursor: pointer;
-  transition: background .2s ease, color .2s ease, border-color .2s ease;
-}
-.chip:hover{ border-color: var(--sage); }
-.chip.is-active{ background: var(--sage-deep); border-color: var(--sage-deep); color: #fff; }
-.chip:focus-visible{ outline: 2px solid var(--coral); outline-offset: 2px; }
-@media (max-width: 620px){
-  .agenda-filtros{
-    flex: 0 0 100%; min-width: 0;
-    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
-  }
-  .agenda-filtros::-webkit-scrollbar{ display:none; }
-  .chip{ flex: none; }
-}
-
 /* Banda de marca entre "Próximos talleres" y el carrusel. Mientras pasan
    las cards el JS de talleres.html le pone .is-pinned (fixed) para que
    quede quieta arriba del panel. */
@@ -2005,6 +1980,9 @@ body:has(.taller-form-sec) footer.site .ola--footer path{ fill: var(--surface-2)
 
 /* Agenda de talleres: mientras carga, reservar el alto de una fila de cards
    (4:3) para que lo de abajo no salte cuando llegan los datos del Sheet. */
+@media (max-width: 620px){
+  #proximosTalleresEstado.is-cargando{ aspect-ratio: 4 / 3; } /* celu: una card */
+}
 @media (min-width: 621px){
   #proximosTalleresEstado.is-cargando{ aspect-ratio: 8 / 3; }
 }

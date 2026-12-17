@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://sheets.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://sheets.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;1,500&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261203a">
+<link rel="stylesheet" href="styles.css?v=20261217b">
 </head>
 <body>
 
@@ -56,15 +56,6 @@
         <div>
           <h1>Próximos talleres</h1>
           <p class="lede">No necesitás experiencia previa. Cupos chicos, se reserva por WhatsApp.</p>
-        </div>
-        <!-- Filtros por público: leen la columna "publico" del Sheet
-             (Adultos / Niños / Familias, se pueden poner varios separados
-             por coma). Sin esa columna, "Todos" anda igual que siempre. -->
-        <div class="agenda-filtros" id="agendaFiltros" role="group" aria-label="Filtrar talleres por público">
-          <button type="button" class="chip is-active" data-publico="" aria-pressed="true">Todos</button>
-          <button type="button" class="chip" data-publico="adultos" aria-pressed="false">Adultos</button>
-          <button type="button" class="chip" data-publico="niños" aria-pressed="false">Niños</button>
-          <button type="button" class="chip" data-publico="familias" aria-pressed="false">Familias</button>
         </div>
       </div>
       <div id="proximosTalleresEstado" class="is-cargando"><p class="notice">Cargando agenda…</p></div>
@@ -301,8 +292,8 @@
   </div>
 </footer>
 
-<script src="talleres-data.js?v=20261203a"></script>
-<script src="script.js?v=20261203a"></script>
+<script src="talleres-data.js?v=20261217b"></script>
+<script src="script.js?v=20261217b"></script>
 <script>
 (function(){
   var cont = document.getElementById('proximosTalleres');
@@ -315,35 +306,13 @@
   }
 
   var todos = [];
-  var filtroActual = '';
-
-  // "Adultos, Familias" → ['adultos', 'familias']. Tolerante a cómo lo
-  // escriban en el Sheet: singular o plural, con o sin ñ/tilde, y
-  // sinónimos comunes ("adulto", "ninos", "chicos", "familia"...).
-  var PUBLICO_ALIAS = {
-    adulto: 'adultos', adultos: 'adultos', grandes: 'adultos',
-    nino: 'niños', ninos: 'niños', nina: 'niños', ninas: 'niños',
-    chico: 'niños', chicos: 'niños', infantil: 'niños', kids: 'niños',
-    familia: 'familias', familias: 'familias', familiar: 'familias'
-  };
-  function normalizarPublico(s){
-    var k = s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    return PUBLICO_ALIAS[k] || k;
-  }
-  function publicosDe(t){
-    return (t.publico || '').split(/\s*(?:,|\/|\by\b)\s*/i).map(normalizarPublico).filter(Boolean);
-  }
 
   function pintar(){
-    var lista = filtroActual
-      ? todos.filter(function(t){ return publicosDe(t).indexOf(filtroActual) !== -1; })
-      : todos;
+    var lista = todos;
     if(!lista.length){
       cont.innerHTML = '';
       estado.style.display = '';
-      mensajeVacio(filtroActual
-        ? 'Por ahora no hay talleres para ' + filtroActual + ' agendados. Escribinos y te avisamos cuando haya fecha.'
-        : 'Por ahora no hay talleres agendados. Escribinos y te contamos las próximas fechas.');
+      mensajeVacio('Por ahora no hay talleres agendados. Escribinos y te contamos las próximas fechas.');
       return;
     }
     estado.style.display = 'none';
@@ -370,21 +339,6 @@
     }).join('');
   }
 
-  var filtros = document.getElementById('agendaFiltros');
-  if(filtros){
-    filtros.addEventListener('click', function(e){
-      var btn = e.target.closest('.chip');
-      if(!btn) return;
-      filtroActual = btn.getAttribute('data-publico') || '';
-      Array.prototype.forEach.call(filtros.querySelectorAll('.chip'), function(b){
-        var on = b === btn;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      pintar();
-    });
-  }
-
   talleresCargar().then(function(talleres){
     todos = talleres;
     pintar();
@@ -393,6 +347,6 @@
   });
 })();
 </script>
-<script src="mazo.js?v=20261203a"></script>
+<script src="mazo.js?v=20261217b"></script>
 </body>
 </html>
